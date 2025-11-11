@@ -2,7 +2,7 @@
 
 Общая формула оценки:
 
-![encoding](https://latex.codecogs.com/svg.image?0.4%20H%20+%200.5%20P%20+%200.1S)
+![encoding](https://latex.codecogs.com/svg.image?0.275%20H%20+%200.625%20P%20+%200.1S)
 
 где
 - ![encoding](https://latex.codecogs.com/svg.image?H) - оценка за домашние задания
