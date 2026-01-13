@@ -1,37 +1,6 @@
-- group: 99-project
-  start:    03-10-2025 18:00
-  deadline: 26-10-2025 23:59
-  tasks:
-    - task: image_processor
-      score: 1000
-
-- group: 02-classes
-  start:    06-10-2025 09:00
-  deadline: 19-10-2025 23:59
-  tasks:
-    - task: lru_cache
-      score: 100
-    - task: search
-      score: 100
-    - task: http_builder
-      score: 100
-
-- group: 01-numbers
-  start:    18-09-2025 09:00
-  deadline: 01-10-2025 23:59
-  tasks:
-    - task: varint
-      score: 100
-    - task: bitops
-      score: 100
-    - task: safe_arithmetic
-      score: 100
-    - task: fp16
-      score: 100
-
 - group:    00-setup
-  start:    05-09-2025 00:00
-  deadline: 31-12-2025 23:59
+  start:    13-01-2026 00:00
+  deadline: 24-03-2026 23:59
   tasks:
     - task: multiplication
       score: 100
