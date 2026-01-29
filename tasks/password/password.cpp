@@ -12,7 +12,7 @@ bool ValidatePassword(const std::string& password) {
     int numbers = 0;
     int others = 0;
     for (auto it = password.begin(); it != password.end(); ++it) {
-        count++;
+        ++count;
         if (not(MIN_ASCII <= static_cast<unsigned char>(*it) && static_cast<unsigned char>(*it) <= MAX_ASCII)) {
             return false;
         } else if (count > MAX_LEN) {
