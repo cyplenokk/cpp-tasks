@@ -7,10 +7,10 @@ const int MAX_LEN = 14;
 
 bool ValidatePassword(const std::string& password) {
     int count = 0;
-    int upper_letters = 0;
-    int lower_letters = 0;
-    int numbers = 0;
-    int others = 0;
+    bool upper_letters = false;
+    bool lower_letters = false;
+    bool numbers = false;
+    bool others = false;
     for (auto it = password.begin(); it != password.end(); ++it) {
         ++count;
         if (not(MIN_ASCII <= static_cast<unsigned char>(*it) && static_cast<unsigned char>(*it) <= MAX_ASCII)) {
@@ -18,16 +18,22 @@ bool ValidatePassword(const std::string& password) {
         } else if (count > MAX_LEN) {
             return false;
         }
-        upper_letters += isupper(*it);
-        lower_letters += islower(*it);
-        numbers += isalnum(*it);
-        others += (not(isalnum(*it)) + not(isalpha(*it)));
+
+        if (isupper(*it)) {
+            upper_letters = true;
+        } else if (islower(*it)) {
+            lower_letters = true;
+        } else if (isalnum(*it)) {
+            numbers = true;
+        } else if (not(isalnum(*it)) + not(isalpha(*it))) {
+            others = true;
+        }
     }
     if (count < MIN_LEN) {
         return false;
     }
-    int types_count = (upper_letters > 0) + (lower_letters > 0) + (numbers > 0) + (others > 0);
-    if (types_count <= 3) {
+    int types_count = upper_letters + lower_letters + numbers + others;
+    if (types_count < 3) {
         return false;
     }
     return true;
