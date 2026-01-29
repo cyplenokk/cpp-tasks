@@ -1,9 +1,9 @@
 #include "password.h"
 
-int const MIN_ASCII = 33;
-int const MAX_ASCII = 126;
-int const MIN_LEN = 8;
-int const MAX_LEN = 14;
+const int MIN_ASCII = 33;
+const int MAX_ASCII = 126;
+const int MIN_LEN = 8;
+const int MAX_LEN = 14;
 
 bool ValidatePassword(const std::string& password) {
     int count = 0;
