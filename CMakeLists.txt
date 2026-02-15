@@ -34,6 +34,7 @@ add_subdirectory(tasks/fp16)
 
 
 # 2
+add_subdirectory(tasks/interpreter)
 add_subdirectory(tasks/sort_students)
 add_subdirectory(tasks/tests_checking)
 add_subdirectory(tasks/admission)
