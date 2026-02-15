@@ -2,8 +2,11 @@
 
 #include "search.h"
 
+#include <random>
 #include <string>
 #include <vector>
+
+#include "time_limiter.h"
 
 namespace {
 
@@ -375,4 +378,54 @@ TEST_CASE("Result views point into original documents") {
     for (const auto& r : results) {
         REQUIRE((Belongs(doc1, r) || Belongs(doc2, r) || Belongs(doc3, r)));
     }
+}
+
+TEST_CASE("Stress: many documents, many queries") {
+    std::mt19937 rng(42);
+
+    auto random_word = [&rng]() {
+        std::string w;
+        int len = 2 + static_cast<int>(rng() % 3);
+        for (int j = 0; j < len; ++j) {
+            w.push_back(static_cast<char>('a' + rng() % 26));
+        }
+        return w;
+    };
+
+    SearchIndex index;
+    std::vector<std::string> storage;
+    storage.reserve(100000);
+
+    for (int i = 0; i < 100000; ++i) {
+        std::string doc;
+        int words = 3 + static_cast<int>(rng() % 4);
+        for (int j = 0; j < words; ++j) {
+            if (j > 0) {
+                doc += ' ';
+            }
+            doc += random_word();
+        }
+        storage.push_back(std::move(doc));
+    }
+
+    for (const auto& doc : storage) {
+        index.Add(doc);
+    }
+
+    std::vector<std::string> queries;
+    queries.reserve(100000);
+    for (int i = 0; i < 100000; ++i) {
+        queries.push_back(random_word());
+    }
+
+    using namespace std::chrono_literals;
+    TimeLimiter limiter(5s);
+
+    for (const auto& q : queries) {
+        auto results = index.Query(q, 3);
+        REQUIRE(results.size() <= 3);
+    }
+
+    CHECK(limiter.ElapsedCPUTime() < 5s);
+    CHECK(limiter.ElapsedWallTime() < 5s);
 }

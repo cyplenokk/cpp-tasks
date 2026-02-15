@@ -11,6 +11,8 @@ include(cmake/BuildFlags.cmake)
 include(cmake/TestSolution.cmake)
 
 find_package(Catch REQUIRED)
+find_package(Threads REQUIRED)
+link_libraries(Threads::Threads)
 
 include_directories(util)
 
