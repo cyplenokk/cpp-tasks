@@ -57,6 +57,8 @@ add_subdirectory(tasks/remove)
 add_subdirectory(tasks/enumerate)
 add_subdirectory(tasks/lru_cache)
 add_subdirectory(tasks/http_builder)
+add_subdirectory(tasks/bpe_tokenizer)
+add_subdirectory(tasks/game_of_life)
 
 # project
 add_subdirectory(tasks/image_processor)
