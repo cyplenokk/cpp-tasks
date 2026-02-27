@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <optional>
 #include <string>
+#include <list>
+#include <unordered_map>
 
 class LRUCache {
 public:
@@ -24,5 +26,13 @@ public:
 
 private:
     size_t capacity_;
-    // Your code goes here
+    struct Element {
+        std::string key;
+        int value;
+        bool is_pom;
+    };
+
+    std::list<Element> elements_;
+    using ListIterator = typename std::list<Element>::iterator;
+    std::unordered_map<std::string, ListIterator> search_;
 };
